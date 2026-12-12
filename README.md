@@ -149,6 +149,26 @@ These instructions assume you have (at least) two hosts:
 
 Contributions are welcome! Please read our [Contributing Guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
 
+If you use AI tools to contribute, please also read [AGENTS.md](AGENTS.md) and the [AI Disclosure](#-ai-disclosure) below.
+
+## 🤖 AI Disclosure
+
+LLM-based coding assistants were used extensively in building `dffmpeg`, and most of the code was written with their
+help. This is **AI-assisted development, not unreviewed generated output**.
+
+*   **Design and direction are human.** The architecture, the trade-offs, and what gets built are decided by the
+    maintainer. The tools accelerate implementation.
+*   **Every change is reviewed by a human who owns it.** Nothing lands in `main` without a person reading it,
+    understanding it, and accepting responsibility for it. That accountability can't be delegated to a tool.
+*   **Tests and CI apply equally to all code**, regardless of how it was written.
+
+Contributors who use AI tools are held to the same standard. The rules for agents are in [AGENTS.md](AGENTS.md):
+either an IDE assistant whose changes a human reviews and commits personally, or an autonomous agent working on its
+own clearly-identified branch whose work a human reviews and signs off on.
+
+If you find a bug, it's the maintainer's bug, not the tool's. Please
+[open an issue](https://github.com/brwyatt/dffmpeg/issues).
+
 ## 📄 License
 
 This project is licensed under the **GNU General Public License v3.0**. See the [LICENSE](LICENSE) file for details.

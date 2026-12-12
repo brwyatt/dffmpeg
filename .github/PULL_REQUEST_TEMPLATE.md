@@ -32,3 +32,8 @@ Fixes # (issue)
 - [ ] **Statelessness:** Ensured changes align with stateless/path-blind philosophy.
 - [ ] **Plugins:** If adding a new plugin, confirmed it belongs in the core repo (vs external package).
 - [ ] **Models:** Used Pydantic V2 for models/config.
+
+### AI-Assisted Changes
+- [ ] N/A: no AI/LLM assistance was used in this PR
+- [ ] I have reviewed every line of any AI-generated code in this PR, understand it, and take responsibility for it (see [AGENTS.md](AGENTS.md))
+- [ ] The most recent commit in this PR is authored by a human
