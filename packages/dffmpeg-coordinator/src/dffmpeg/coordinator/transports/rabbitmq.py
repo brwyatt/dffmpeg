@@ -114,14 +114,18 @@ class RabbitMQServerTransport(BaseServerTransport):
         exchange_name = metadata["exchange"]
         queue_name = metadata["queue_name"]
 
-        self._multiplex_clients.pop(queue_name, None)
+        current_client = self._multiplex_clients.get(queue_name)
+        if current_client is client:
+            self._multiplex_clients.pop(queue_name, None)
 
-        if self._coordinator_queue and self._manager.is_connected.is_set():
-            try:
-                await self._coordinator_queue.unbind(exchange_name, routing_key=routing_key)
-                logger.info(f"Unregistered multiplexed client and unbound {routing_key} from coordinator queue")
-            except Exception as e:
-                logger.debug(f"Failed to unbind {routing_key} from coordinator queue (likely already cleaned up): {e}")
+            if self._coordinator_queue and self._manager.is_connected.is_set():
+                try:
+                    await self._coordinator_queue.unbind(exchange_name, routing_key=routing_key)
+                    logger.info(f"Unregistered multiplexed client and unbound {routing_key} from coordinator queue")
+                except Exception as e:
+                    logger.debug(
+                        f"Failed to unbind {routing_key} from coordinator queue (likely already cleaned up): {e}"
+                    )
 
     async def _connection_task(self):
         """
