@@ -4,7 +4,7 @@ Thank you for your interest in contributing to `dffmpeg`! This guide will help y
 
 ## Code of Conduct
 
-This project and everyone participating in it is governed by the [Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code. Please report unacceptable behavior to [INSERT CONTACT METHOD].
+This project and everyone participating in it is governed by the [Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code. Please report unacceptable behavior via [GitHub Private Reporting](https://github.com/brwyatt/dffmpeg/security/advisories/new).
 
 ## Getting Started
 
@@ -38,6 +38,12 @@ This project and everyone participating in it is governed by the [Code of Conduc
     ```bash
     pre-commit run --all-files
     ```
+
+## AI-Assisted Contributions
+
+AI/LLM tools are welcome, but a human must review, understand, and take responsibility for every change. Read
+[AGENTS.md](AGENTS.md) for the rules, including the two accepted workflows (IDE assistant or autonomous agent) and
+the requirement that the most recent commit in a PR is authored by a human.
 
 ## Coding Standards
 
