@@ -51,6 +51,7 @@ test = [
 dev = [
     "dffmpeg-coordinator[test]",
     "httpx>=0.28.0, <1.0.0",
+    "httpx2>=2.18.0, <3.0.0",
     "ipython>=9.10.0, <10.0.0",
 ]
 
