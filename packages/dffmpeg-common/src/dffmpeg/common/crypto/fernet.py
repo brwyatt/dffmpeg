@@ -1,5 +1,5 @@
 import os
-from base64 import b64encode
+from base64 import b64encode, urlsafe_b64encode
 
 from cryptography.fernet import Fernet
 
@@ -9,10 +9,11 @@ from dffmpeg.common.crypto import BaseEncryption
 class FernetEncryption(BaseEncryption):
     def __init__(self, key: str):
         super().__init__(key)
-        # Fernet key must be 32 url-safe base64-encoded bytes
-        # If the input is already base64, we might need to ensure it's the right format
-        # but BaseEncryption already decodes it. Fernet wants the b64 bytes.
-        self._fernet = Fernet(b64encode(self.key))
+        # Configured keys are stored as standard base64 (see generate_key()), which BaseEncryption decodes to raw bytes.
+        # Fernet requires URL-safe base64 ("-" and "_" instead of "+" and "/"). Older cryptography releases silently
+        # accepted standard base64, but newer ones reject it, so re-encode as URL-safe. The underlying key bytes are
+        # unchanged, so existing keys and stored ciphertext remain valid.
+        self._fernet = Fernet(urlsafe_b64encode(self.key))
 
     def encrypt(self, data: str) -> str:
         return self._fernet.encrypt(data.encode()).decode("ascii")

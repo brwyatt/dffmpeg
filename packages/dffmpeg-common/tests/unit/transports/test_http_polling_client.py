@@ -10,7 +10,7 @@ from dffmpeg.common.transports.http_polling import HTTPPollingClientTransport
 
 
 @pytest.mark.asyncio
-@patch("dffmpeg.common.transports.http_polling.httpx.AsyncClient")
+@patch("dffmpeg.common.transports.http_polling.httpx2.AsyncClient")
 async def test_http_polling_client_streaming(mock_client_cls):
     """
     Test that the HTTPPollingClientTransport properly handles a streaming (NDJSON) response.
@@ -81,7 +81,7 @@ async def test_http_polling_client_streaming(mock_client_cls):
 
 
 @pytest.mark.asyncio
-@patch("dffmpeg.common.transports.http_polling.httpx.AsyncClient")
+@patch("dffmpeg.common.transports.http_polling.httpx2.AsyncClient")
 async def test_http_polling_client_fallback_standard_json(mock_client_cls):
     """
     Test that the HTTPPollingClientTransport gracefully falls back to standard JSON
@@ -136,7 +136,7 @@ async def test_http_polling_client_fallback_standard_json(mock_client_cls):
 
 
 @pytest.mark.asyncio
-@patch("dffmpeg.common.transports.http_polling.httpx.AsyncClient")
+@patch("dffmpeg.common.transports.http_polling.httpx2.AsyncClient")
 async def test_http_polling_client_non_streaming_config(mock_client_cls):
     """
     Test that if streaming=False is passed, it only asks for application/json.

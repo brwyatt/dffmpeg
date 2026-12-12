@@ -3,7 +3,7 @@ import json
 import logging
 from typing import Any, Dict, Optional
 
-import httpx
+import httpx2
 from pydantic import TypeAdapter
 from ulid import ULID
 
@@ -25,7 +25,7 @@ class HTTPPollingClientTransport(BaseClientTransport):
         self.streaming = streaming
         self.poll_path: Optional[str] = None
         self._running = False
-        self._client: Optional[httpx.AsyncClient] = None
+        self._client: Optional[httpx2.AsyncClient] = None
         self._message_adapter = TypeAdapter(Message)
         self._last_message_id: Optional[ULID] = None
         self._message_queue: asyncio.Queue[BaseMessage] = asyncio.Queue()
@@ -36,7 +36,7 @@ class HTTPPollingClientTransport(BaseClientTransport):
         if not self.poll_path:
             raise ValueError("Transport metadata missing 'path' for HTTP polling")
 
-        self._client = httpx.AsyncClient(base_url=self.base_url)
+        self._client = httpx2.AsyncClient(base_url=self.base_url)
         self._running = True
         self._listen_task = asyncio.create_task(self._poll_loop())
         logger.info(f"Connected to HTTP Polling transport at {self.base_url}{self.poll_path}")
@@ -84,7 +84,7 @@ class HTTPPollingClientTransport(BaseClientTransport):
                 if self._last_message_id:
                     params["last_message_id"] = str(self._last_message_id)
 
-                timeout = httpx.Timeout(10.0, read=self.poll_wait + 5.0)
+                timeout = httpx2.Timeout(10.0, read=self.poll_wait + 5.0)
 
                 async with self._client.stream(
                     "GET", self.poll_path, headers=headers, params=params, timeout=timeout
@@ -112,7 +112,7 @@ class HTTPPollingClientTransport(BaseClientTransport):
                         logger.warning(f"Poll failed with status {response.status_code}: {response.text}")
                         await asyncio.sleep(1)
 
-            except httpx.ReadTimeout:
+            except httpx2.ReadTimeout:
                 continue
             except asyncio.CancelledError:
                 break
