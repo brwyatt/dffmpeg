@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 ### Fixed
+- **Fix RabbitMQ Queue Proxy (De-)Register Conflict** A race condition could cause a recently-registered client connection to have its queue subscription dropped if it reconnected before the previous HTTP connection was detected as dead.
 
 ### Changed
 - **Migrated the HTTP client library from `httpx` to `httpx2`** (the Pydantic-maintained fork). It is a drop-in replacement for our usage; `SSL_CERT_FILE`/`SSL_CERT_DIR` and the system CA store are still honored, but the `certifi` bundle is no longer the default trust source.
