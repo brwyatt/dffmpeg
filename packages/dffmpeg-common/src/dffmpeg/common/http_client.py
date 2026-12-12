@@ -2,7 +2,7 @@ import logging
 from contextlib import asynccontextmanager
 from typing import Any, AsyncIterator, Callable, Dict, Optional
 
-import httpx
+import httpx2
 
 from dffmpeg.common.auth.request_signer import RequestSigner
 
@@ -19,14 +19,14 @@ class AuthenticatedAsyncClient:
         base_url: str,
         client_id: str,
         hmac_key: str,
-        http_client_cls: Callable[..., httpx.AsyncClient] = httpx.AsyncClient,
+        http_client_cls: Callable[..., httpx2.AsyncClient] = httpx2.AsyncClient,
     ):
         self.client_id = client_id
         self.signer = RequestSigner(hmac_key)
         self._client = http_client_cls(base_url=base_url)
         self.is_closed = False
 
-    async def request(self, method: str, url: str, json: Optional[Dict[str, Any]] = None, **kwargs) -> httpx.Response:
+    async def request(self, method: str, url: str, json: Optional[Dict[str, Any]] = None, **kwargs) -> httpx2.Response:
         """
         Sends a signed HTTP request.
 
@@ -34,10 +34,10 @@ class AuthenticatedAsyncClient:
             method (str): HTTP method.
             url (str): Request URL/path.
             json (Optional[Dict]): JSON body.
-            **kwargs: Additional arguments for httpx.request.
+            **kwargs: Additional arguments for httpx2.request.
 
         Returns:
-            httpx.Response: The response.
+            httpx2.Response: The response.
         """
         headers, content = self.signer.sign_request(self.client_id, method, url, json)
 
@@ -50,16 +50,16 @@ class AuthenticatedAsyncClient:
 
         return await self._client.request(method, url, headers=request_headers, content=content, **kwargs)
 
-    async def get(self, url: str, **kwargs) -> httpx.Response:
+    async def get(self, url: str, **kwargs) -> httpx2.Response:
         """Sends a GET request."""
         return await self.request("GET", url, **kwargs)
 
-    async def post(self, url: str, json: Optional[Dict[str, Any]] = None, **kwargs) -> httpx.Response:
+    async def post(self, url: str, json: Optional[Dict[str, Any]] = None, **kwargs) -> httpx2.Response:
         """Sends a POST request."""
         return await self.request("POST", url, json=json, **kwargs)
 
     @asynccontextmanager
-    async def stream(self, method: str, url: str, **kwargs) -> AsyncIterator[httpx.Response]:
+    async def stream(self, method: str, url: str, **kwargs) -> AsyncIterator[httpx2.Response]:
         """
         An async context manager that makes a signed, streaming HTTP request.
         """
@@ -80,7 +80,7 @@ class AuthenticatedAsyncClient:
         async with self._client.stream(method.upper(), url, headers=headers, **kwargs) as response:
             yield response
 
-    async def post_binary(self, url: str, content: bytes, **kwargs) -> httpx.Response:
+    async def post_binary(self, url: str, content: bytes, **kwargs) -> httpx2.Response:
         """
         Sends a signed POST request with raw binary content.
         """

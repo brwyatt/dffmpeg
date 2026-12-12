@@ -2,7 +2,7 @@ import asyncio
 import logging
 from typing import Dict, Optional
 
-import httpx
+import httpx2
 from ulid import ULID
 
 from dffmpeg.common.http_client import AuthenticatedAsyncClient
@@ -38,7 +38,7 @@ class Worker:
     def __init__(
         self,
         config: WorkerConfig,
-        http_client_cls: type[httpx.AsyncClient] = httpx.AsyncClient,
+        http_client_cls: type[httpx2.AsyncClient] = httpx2.AsyncClient,
     ):
         self.config = config
         self.client_id = config.client_id

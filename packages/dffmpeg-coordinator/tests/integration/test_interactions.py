@@ -1,7 +1,7 @@
 import json
 
 import pytest
-from httpx import ASGITransport, AsyncClient
+from httpx2 import ASGITransport, AsyncClient
 from ulid import ULID
 
 from dffmpeg.common.auth.request_signer import RequestSigner
