@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 ### Changed
+- **Migrated the HTTP client library from `httpx` to `httpx2`** (the Pydantic-maintained fork). It is a drop-in replacement for our usage; `SSL_CERT_FILE`/`SSL_CERT_DIR` and the system CA store are still honored, but the `certifi` bundle is no longer the default trust source.
 - **Relicensed from GPL-3.0-or-later to MPL-2.0.** Package metadata now uses an SPDX `license` expression (requires `setuptools>=77`), and the license text is bundled in all built wheels and sdists.
 
 ## [0.6.0] - 2026-10-04
