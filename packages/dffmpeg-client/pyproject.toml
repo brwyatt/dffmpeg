@@ -15,7 +15,7 @@ classifiers = [
 ]
 urls = { Homepage = "https://github.com/brwyatt/dffmpeg", Repository = "https://github.com/brwyatt/dffmpeg" }
 dependencies = [
-    "dffmpeg-common~=0.6.0",
+    "dffmpeg-common~=0.7.0",
     "httpx2>=2.18.0, <3.0.0",
     "pyyaml>=6.0.0, <7.0.0",
 ]
