@@ -7,7 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
+## [0.7.0] - 2026-12-12
+
+### NOTE
+This is a general bugfix release, but includes a license change from GPLv3 to MPL 2.0. While this would otherwise be an 0.6.1, I felt the license change deserved a cleaner version bump to make it more clear.
+
+This license change should make this project easier for use in more restrictive environments/situations than GPLv3 provides, and this project will use this license going forward. Should anyone, for any reason, require the other fixes/changes in here to be backported to 0.6 under GPLv3, open an issue and I will backport these fixes into 0.6.1 under the previous GPLv3 license. I am not sure what conditions would require that, but the offer is there should it be required for any reason.
 
 ### Fixed
 - **Fix RabbitMQ Queue Proxy (De-)Register Conflict** A race condition could cause a recently-registered client connection to have its queue subscription dropped if it reconnected before the previous HTTP connection was detected as dead.
