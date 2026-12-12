@@ -1,7 +1,7 @@
 # dffmpeg
 
 ![Status](https://img.shields.io/badge/status-beta-orange)
-![License](https://img.shields.io/badge/license-GPLv3-blue)
+![License](https://img.shields.io/badge/license-MPL--2.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Code Style](https://img.shields.io/badge/code%20style-black-000000)
 [![Support me on GitHub](https://img.shields.io/github/sponsors/brwyatt?label=GitHub%20Sponsors)](https://github.com/sponsors/brwyatt)
@@ -171,4 +171,4 @@ If you find a bug, it's the maintainer's bug, not the tool's. Please
 
 ## 📄 License
 
-This project is licensed under the **GNU General Public License v3.0**. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the **Mozilla Public License 2.0** (MPL-2.0). See the [LICENSE](LICENSE) file for details.
